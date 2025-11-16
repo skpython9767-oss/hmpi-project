@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Results | Heavy Metal Pollution Monitoring</title>
+    <link rel="stylesheet" href="../static/css/calculators.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .results-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .results-table {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+        .results-table th,
+        .results-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .results-table th {
+            background: var(--bg-primary);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+        .results-table td {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-good { background: rgba(39, 174, 96, 0.1); color: #27AE60; }
+        .status-moderate { background: rgba(242, 201, 76, 0.1); color: #F2C94C; }
+        .status-unhealthy { background: rgba(242, 153, 74, 0.1); color: #F2994A; }
+        .status-hazardous { background: rgba(235, 87, 87, 0.1); color: #EB5757; }
+    </style>
+</head>
+<body>
+    <div class="results-container">
+        <h1 style="font-size: 36px; margin-bottom: 12px;">User Submitted Results</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">All river/area water quality data and HMPI calculations</p>
+        
+        <a href="{{ url_for('calculators') }}" style="display: inline-block; padding: 12px 24px; background: var(--primary-aqua); color: white; text-decoration: none; border-radius: 12px; margin-bottom: 24px;">← Back to Calculators</a>
+        
+        {% if results %}
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>River Name</th>
+                        <th>Location</th>
+                        <th>Lead (mg/L)</th>
+                        <th>Cadmium (mg/L)</th>
+                        <th>Mercury (mg/L)</th>
+                        <th>Arsenic (mg/L)</th>
+                        <th>HMPI Score</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.id }}</td>
+                        <td>{{ result.river_name }}</td>
+                        <td>{{ result.location }}</td>
+                        <td>{{ "%.4f"|format(result.lead) }}</td>
+                        <td>{{ "%.4f"|format(result.cadmium) }}</td>
+                        <td>{{ "%.4f"|format(result.mercury) }}</td>
+                        <td>{{ "%.4f"|format(result.arsenic) }}</td>
+                        <td><strong>{{ "%.2f"|format(result.hmpi_score) }}</strong></td>
+                        <td>
+                            <span class="status-badge status-{{ result.status.lower() }}">
+                                {{ result.status }}
+                            </span>
+                        </td>
+                        <td>{{ result.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 60px; background: var(--bg-secondary); border-radius: 20px;">
+                <p style="font-size: 18px; color: var(--text-secondary);">No results submitted yet. Go to the calculators page to submit data.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavy Metal Pollution Monitoring | Government Portal</title>
+    <link rel="stylesheet" href="../static/css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M20 10L25 15H22V25H18V15H15L20 10Z" fill="white"/>
+                        <circle cx="20" cy="28" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#27AE60"/>
+                                <stop offset="100%" stop-color="#2D9CDB"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <a href="{{ url_for('home') }}" class="logo-text">HMP Monitor</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-link active">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    <a href="{{ url_for('awareness') }}" class="nav-link">Awareness</a>
+                    <a href="{{ url_for('calculators') }}" class="nav-link">Calculators</a>
+                    <a href="{{ url_for('reports') }}" class="nav-link">Reports</a>
+                    <a href="{{ url_for('profiles') }}" class="nav-link">Profiles</a>
+                    <a href="#" class="nav-link">Community</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" placeholder="Search reports, data, locations..." class="search-input">
+                    <button class="mic-btn">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <rect x="6" y="2" width="4" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M4 9C4 11.2091 5.79086 13 8 13C10.2091 13 12 11.2091 12 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M8 13V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <select class="language-dropdown">
+                    <option>EN</option>
+                    <option>HI</option>
+                    <option>TA</option>
+                </select>
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" fill="currentColor"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16 14.5 12.5 17 8.5 17C4.5 17 1 13.5 1 9.5C1 5.5 3.5 2 7.5 1C6.5 2.5 6 4.5 6 6.5C6 11 9.5 14.5 14 14.5C15.5 14.5 17 14 18 13C17.5 11.5 17 11 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <div class="user-avatar">
+                    <img src="{{ url_for('static', filename='images/avatar.png') }}" alt="User" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%232D9CDB%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22 font-size=%2216%22 font-family=%22Inter%22%3EK%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="greeting">Good Morning, Krishna</h1>
+                <p class="hero-subtitle">Monitor heavy metal pollution in real-time and take action for a cleaner future</p>
+                
+                <div class="hmpi-widget">
+                    <div class="hmpi-header">
+                        <span class="hmpi-label">Heavy Metal Pollution Index</span>
+                        <span class="hmpi-location">📍 New Delhi</span>
+                    </div>
+                    <div class="hmpi-value-container">
+                        <div class="hmpi-value" id="hmpiValue">156</div>
+                        <div class="hmpi-status" id="hmpiStatus">Moderate</div>
+                    </div>
+                    <div class="hmpi-bar">
+                        <div class="hmpi-bar-fill" id="hmpiBar"></div>
+                    </div>
+                    <div class="hmpi-legend">
+                        <span class="legend-item"><span class="dot good"></span>Good (0-50)</span>
+                        <span class="legend-item"><span class="dot moderate"></span>Moderate (51-100)</span>
+                        <span class="legend-item"><span class="dot unhealthy"></span>Unhealthy (101-200)</span>
+                        <span class="legend-item"><span class="dot hazardous"></span>Hazardous (200+)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Indicators -->
+    <section class="indicators">
+        <div class="container">
+            <h2 class="section-title">Key Environmental Indicators</h2>
+            <div class="indicators-grid">
+                <div class="indicator-card" data-type="water">
+                    <div class="card-header">
+                        <div class="card-icon">💧</div>
+                        <span class="trend-badge up">+12%</span>
+                    </div>
+                    <h3 class="card-title">Water Quality</h3>
+                    <div class="card-value">78<span class="unit">/100</span></div>
+                    <p class="card-subtitle">Lead: 0.015 mg/L</p>
+                    <canvas class="sparkline" id="waterChart"></canvas>
+                </div>
+
+                <div class="indicator-card" data-type="soil">
+                    <div class="card-header">
+                        <div class="card-icon">🌱</div>
+                        <span class="trend-badge down">-8%</span>
+                    </div>
+                    <h3 class="card-title">Soil Health</h3>
+                    <div class="card-value">65<span class="unit">/100</span></div>
+                    <p class="card-subtitle">Cadmium: 2.3 ppm</p>
+                    <canvas class="sparkline" id="soilChart"></canvas>
+                </div>
+
+                <div class="indicator-card" data-type="air">
+                    <div class="card-header">
+                        <div class="card-icon">🌫️</div>
+                        <span class="trend-badge up">+5%</span>
+                    </div>
+                    <h3 class="card-title">Air Quality</h3>
+                    <div class="card-value">142<span class="unit"> AQI</span></div>
+                    <p class="card-subtitle">PM2.5: 85 µg/m³</p>
+                    <canvas class="sparkline" id="airChart"></canvas>
+                </div>
+
+                <div class="indicator-card" data-type="health">
+                    <div class="card-header">
+                        <div class="card-icon">❤️</div>
+                        <span class="trend-badge critical">Alert</span>
+                    </div>
+                    <h3 class="card-title">Health Risk</h3>
+                    <div class="card-value">High</div>
+                    <p class="card-subtitle">3 areas affected</p>
+                    <canvas class="sparkline" id="healthChart"></canvas>
+                </div>
+
+                <div class="indicator-card" data-type="hotspots">
+                    <div class="card-header">
+                        <div class="card-icon">🔥</div>
+                        <span class="trend-badge up">+3</span>
+                    </div>
+                    <h3 class="card-title">Hotspots</h3>
+                    <div class="card-value">24</div>
+                    <p class="card-subtitle">Active zones</p>
+                    <canvas class="sparkline" id="hotspotsChart"></canvas>
+                </div>
+
+                <div class="indicator-card" data-type="alerts">
+                    <div class="card-header">
+                        <div class="card-icon">⚠️</div>
+                        <span class="trend-badge critical">New</span>
+                    </div>
+                    <h3 class="card-title">Alerts</h3>
+                    <div class="card-value">7</div>
+                    <p class="card-subtitle">Last 24 hours</p>
+                    <canvas class="sparkline" id="alertsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Strip -->
+    <section class="analytics">
+        <div class="container">
+            <div class="analytics-header">
+                <h2 class="section-title">Analytics Dashboard</h2>
+                <div class="analytics-filters">
+                    <select class="filter-dropdown">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>Last Year</option>
+                    </select>
+                    <select class="filter-dropdown">
+                        <option>All Locations</option>
+                        <option>New Delhi</option>
+                        <option>Mumbai</option>
+                        <option>Bangalore</option>
+                    </select>
+                    <select class="filter-dropdown">
+                        <option>All Metals</option>
+                        <option>Lead (Pb)</option>
+                        <option>Mercury (Hg)</option>
+                        <option>Cadmium (Cd)</option>
+                        <option>Arsenic (As)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Pollution Trend</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Metal Distribution</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+                <div class="chart-card chart-card-wide">
+                    <h3 class="chart-title">Geographic Heatmap</h3>
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Carousel -->
+    <section class="awareness">
+        <div class="container">
+            <h2 class="section-title">Community Awareness</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="carouselPrev">‹</button>
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="awareness-card">
+                        <div class="awareness-image" style="background: linear-gradient(135deg, #27AE60, #2D9CDB);"></div>
+                        <div class="awareness-content">
+                            <span class="awareness-tag">Success Story</span>
+                            <h3 class="awareness-title">River Cleanup Initiative</h3>
+                            <p class="awareness-text">Community volunteers removed 2 tons of heavy metal waste from Yamuna River</p>
+                            <a href="#" class="awareness-link">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="awareness-card">
+                        <div class="awareness-image" style="background: linear-gradient(135deg, #F2C94C, #EB5757);"></div>
+                        <div class="awareness-content">
+                            <span class="awareness-tag">NGO Work</span>
+                            <h3 class="awareness-title">Clean Earth Foundation</h3>
+                            <p class="awareness-text">Installing water filtration systems in 50 villages affected by arsenic contamination</p>
+                            <a href="#" class="awareness-link">Learn More →</a>
+                        </div>
+                    </div>
+                    <div class="awareness-card">
+                        <div class="awareness-image" style="background: linear-gradient(135deg, #2D9CDB, #9B51E0);"></div>
+                        <div class="awareness-content">
+                            <span class="awareness-tag">Student Project</span>
+                            <h3 class="awareness-title">School Monitoring Program</h3>
+                            <p class="awareness-text">Students develop low-cost sensors to detect lead in drinking water</p>
+                            <a href="#" class="awareness-link">Explore →</a>
+                        </div>
+                    </div>
+                    <div class="awareness-card">
+                        <div class="awareness-image" style="background: linear-gradient(135deg, #EB5757, #F2C94C);"></div>
+                        <div class="awareness-content">
+                            <span class="awareness-tag">Community Event</span>
+                            <h3 class="awareness-title">Awareness Workshop</h3>
+                            <p class="awareness-text">Join our monthly workshop on heavy metal pollution prevention and safety</p>
+                            <a href="#" class="awareness-link">Register →</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" id="carouselNext">›</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Timeline -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title">Recent Reports</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">2 hours ago</div>
+                        <h3 class="timeline-title">High Lead Levels Detected</h3>
+                        <p class="timeline-text">Water sample from Sector 15 shows lead concentration of 0.025 mg/L</p>
+                        <span class="timeline-badge critical">Critical</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">5 hours ago</div>
+                        <h3 class="timeline-title">Soil Testing Complete</h3>
+                        <p class="timeline-text">Agricultural land in Zone B cleared for cultivation after remediation</p>
+                        <span class="timeline-badge success">Resolved</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">1 day ago</div>
+                        <h3 class="timeline-title">Mercury Contamination Alert</h3>
+                        <p class="timeline-text">Industrial area near river shows elevated mercury levels in fish samples</p>
+                        <span class="timeline-badge warning">Under Investigation</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">2 days ago</div>
+                        <h3 class="timeline-title">Community Report Verified</h3>
+                        <p class="timeline-text">Citizen-submitted water quality concern confirmed by lab analysis</p>
+                        <span class="timeline-badge info">Verified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <div class="container">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="actions-grid">
+                <button class="action-btn">
+                    <div class="action-icon">📝</div>
+                    <span class="action-text">File Complaint</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon">🧪</div>
+                    <span class="action-text">Upload Lab Report</span>
+                </button>
+                <button class="action-btn">
+                    <div class="action-icon">🌊</div>
+                    <span class="action-text">Adopt a River</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification Block -->
+    <section class="gamification">
+        <div class="container">
+            <div class="gamification-grid">
+                <div class="gamification-card">
+                    <h2 class="section-title">Leaderboard</h2>
+                    <div class="leaderboard">
+                        <div class="leaderboard-item">
+                            <span class="rank gold">1</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2327AE60'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='14' font-family='Inter'%3EA%3C/text%3E%3C/svg%3E" alt="User" class="leaderboard-avatar">
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">Ananya Sharma</div>
+                                <div class="leaderboard-points">2,450 pts</div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank silver">2</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232D9CDB'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='14' font-family='Inter'%3ER%3C/text%3E%3C/svg%3E" alt="User" class="leaderboard-avatar">
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">Rajesh Kumar</div>
+                                <div class="leaderboard-points">2,180 pts</div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <span class="rank bronze">3</span>
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F2C94C'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='14' font-family='Inter'%3EP%3C/text%3E%3C/svg%3E" alt="User" class="leaderboard-avatar">
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">Priya Patel</div>
+                                <div class="leaderboard-points">1,920 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gamification-card">
+                    <h2 class="section-title">Your Achievements</h2>
+                    <div class="badges-grid">
+                        <div class="badge earned">
+                            <div class="badge-icon">🏆</div>
+                            <div class="badge-name">First Report</div>
+                        </div>
+                        <div class="badge earned">
+                            <div class="badge-icon">🌟</div>
+                            <div class="badge-name">Eco Warrior</div>
+                        </div>
+                        <div class="badge earned">
+                            <div class="badge-icon">💧</div>
+                            <div class="badge-name">Water Guardian</div>
+                        </div>
+                        <div class="badge locked">
+                            <div class="badge-icon">🔒</div>
+                            <div class="badge-name">Expert</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gamification-card">
+                    <h2 class="section-title">QR Code Generator</h2>
+                    <div class="qr-placeholder">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <rect width="120" height="120" fill="white" rx="8"/>
+                            <rect x="10" y="10" width="30" height="30" fill="black"/>
+                            <rect x="80" y="10" width="30" height="30" fill="black"/>
+                            <rect x="10" y="80" width="30" height="30" fill="black"/>
+                            <rect x="50" y="50" width="20" height="20" fill="black"/>
+                        </svg>
+                    </div>
+                    <button class="qr-btn">Generate Report QR</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Buttons -->
+    <button class="fab report-fab" id="reportFab">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5V19M5 12H19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="fab-text">Report Issue</span>
+    </button>
+
+    <button class="fab chat-fab" id="chatFab">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="fab-text">AI Assistant</span>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="../static/css/home.css"></script>
+</body>
+</html>

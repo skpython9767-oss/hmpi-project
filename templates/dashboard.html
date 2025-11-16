@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollution Dashboard | Heavy Metal Monitoring</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M20 10L25 15H22V25H18V15H15L20 10Z" fill="white"/>
+                        <circle cx="20" cy="28" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#27AE60"/>
+                                <stop offset="100%" stop-color="#2D9CDB"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <a href="{{ url_for('home') }}" class="logo-text">HMP Monitor</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link active">Dashboard</a>
+                    <a href="{{ url_for('awareness') }}" class="nav-link">Awareness</a>
+                    <a href="{{ url_for('calculators') }}" class="nav-link">Calculators</a>
+                    <a href="{{ url_for('reports') }}" class="nav-link">Reports</a>
+                    <a href="{{ url_for('profiles') }}" class="nav-link">Profiles</a>
+                    <a href="#" class="nav-link">Community</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" fill="currentColor"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16 14.5 12.5 17 8.5 17C4.5 17 1 13.5 1 9.5C1 5.5 3.5 2 7.5 1C6.5 2.5 6 4.5 6 6.5C6 11 9.5 14.5 14 14.5C15.5 14.5 17 14 18 13C17.5 11.5 17 11 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <div class="user-avatar">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232D9CDB'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-family='Inter'%3EK%3C/text%3E%3C/svg%3E" alt="User">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title Section -->
+    <section class="page-title">
+        <div class="container">
+            <h1 class="title">Pollution Dashboard</h1>
+            <p class="subtitle">Real-time heavy metal pollution insights</p>
+        </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary-section">
+        <div class="container">
+            <div class="summary-grid">
+                <div class="summary-card" data-status="unhealthy">
+                    <div class="card-icon">📊</div>
+                    <div class="card-content">
+                        <h3 class="card-label">HMPI</h3>
+                        <div class="card-value">156</div>
+                        <span class="status-badge unhealthy">Unhealthy</span>
+                    </div>
+                    <div class="card-trend">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>+12%</span>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-status="moderate">
+                    <div class="card-icon">🌫️</div>
+                    <div class="card-content">
+                        <h3 class="card-label">AQI</h3>
+                        <div class="card-value">142</div>
+                        <span class="status-badge moderate">Moderate</span>
+                    </div>
+                    <div class="card-trend">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>+5%</span>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-status="warning">
+                    <div class="card-icon">🔥</div>
+                    <div class="card-content">
+                        <h3 class="card-label">Hotspots</h3>
+                        <div class="card-value">24</div>
+                        <span class="status-badge warning">Active</span>
+                    </div>
+                    <div class="card-trend">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>+3</span>
+                    </div>
+                </div>
+
+                <div class="summary-card" data-status="good">
+                    <div class="card-icon">📝</div>
+                    <div class="card-content">
+                        <h3 class="card-label">Reports</h3>
+                        <div class="card-value">1,247</div>
+                        <span class="status-badge good">Processed</span>
+                    </div>
+                    <div class="card-trend">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 7L17 17M17 17H9M17 17V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>-8%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Row -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label class="filter-label">Time Range</label>
+                    <select class="filter-dropdown" id="timeFilter">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 3 Months</option>
+                        <option value="365">Last Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Location</label>
+                    <select class="filter-dropdown" id="locationFilter">
+                        <option value="all">All Locations</option>
+                        <option value="delhi" selected>New Delhi</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="chennai">Chennai</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Metal Type</label>
+                    <select class="filter-dropdown" id="metalFilter">
+                        <option value="all" selected>All Metals</option>
+                        <option value="lead">Lead (Pb)</option>
+                        <option value="mercury">Mercury (Hg)</option>
+                        <option value="cadmium">Cadmium (Cd)</option>
+                        <option value="arsenic">Arsenic (As)</option>
+                        <option value="chromium">Chromium (Cr)</option>
+                    </select>
+                </div>
+                <button class="filter-btn" id="applyFilters">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M14 2L6 10L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Region Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Geographic Distribution</h2>
+            <div class="map-container">
+                <div class="map-placeholder" id="mapPlaceholder">
+                    <svg viewBox="0 0 800 600" class="india-map">
+                        <!-- Simplified India Map -->
+                        <path d="M400 50 L450 100 L480 150 L500 200 L520 250 L530 300 L520 350 L500 400 L470 450 L430 480 L380 500 L330 480 L290 450 L260 400 L240 350 L230 300 L240 250 L260 200 L280 150 L320 100 L370 70 Z" 
+                              fill="var(--map-fill)" 
+                              stroke="var(--map-stroke)" 
+                              stroke-width="2"/>
+                        <!-- Hotspot markers -->
+                        <circle class="hotspot" cx="350" cy="180" r="8" data-location="Delhi" data-level="156"/>
+                        <circle class="hotspot" cx="280" cy="320" r="8" data-location="Mumbai" data-level="142"/>
+                        <circle class="hotspot" cx="420" cy="380" r="8" data-location="Bangalore" data-level="98"/>
+                        <circle class="hotspot" cx="450" cy="420" r="8" data-location="Chennai" data-level="112"/>
+                        <circle class="hotspot" cx="480" cy="280" r="8" data-location="Kolkata" data-level="168"/>
+                    </svg>
+                </div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot good"></span>
+                        <span>Good (0-50)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot moderate"></span>
+                        <span>Moderate (51-100)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot unhealthy"></span>
+                        <span>Unhealthy (101-200)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot hazardous"></span>
+                        <span>Hazardous (200+)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Charts -->
+    <section class="charts-section">
+        <div class="container">
+            <h2 class="section-title">Analytics Overview</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Pollution Trend</h3>
+                        <button class="chart-menu">⋯</button>
+                    </div>
+                    <canvas id="trendChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Metal Proportion</h3>
+                        <button class="chart-menu">⋯</button>
+                    </div>
+                    <canvas id="proportionChart"></canvas>
+                </div>
+
+                <div class="chart-card chart-wide">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Region Risk Comparison</h3>
+                        <button class="chart-menu">⋯</button>
+                    </div>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="alerts-section">
+        <div class="container">
+            <h2 class="section-title">Recent Alerts</h2>
+            <div class="alerts-grid">
+                <div class="alert-card critical">
+                    <div class="alert-icon">🚨</div>
+                    <div class="alert-content">
+                        <h3 class="alert-title">Critical Lead Levels</h3>
+                        <p class="alert-description">Water samples from Sector 15 show dangerous lead concentration</p>
+                        <span class="alert-time">2 hours ago</span>
+                    </div>
+                    <span class="alert-badge critical">Critical</span>
+                </div>
+
+                <div class="alert-card warning">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <h3 class="alert-title">Mercury Contamination</h3>
+                        <p class="alert-description">Industrial area near river shows elevated mercury levels</p>
+                        <span class="alert-time">5 hours ago</span>
+                    </div>
+                    <span class="alert-badge warning">Warning</span>
+                </div>
+
+                <div class="alert-card info">
+                    <div class="alert-icon">ℹ️</div>
+                    <div class="alert-content">
+                        <h3 class="alert-title">Monitoring Update</h3>
+                        <p class="alert-description">New sensors deployed in 5 additional locations</p>
+                        <span class="alert-time">1 day ago</span>
+                    </div>
+                    <span class="alert-badge info">Info</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Reports Table -->
+    <section class="table-section">
+        <div class="container">
+            <h2 class="section-title">Recent Reports</h2>
+            <div class="table-container">
+                <table class="reports-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Metal</th>
+                            <th>Level</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Heavy Metal Pollution Monitoring System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Help</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="../static/js/dashboard.js"></script>
+</body>
+</html>

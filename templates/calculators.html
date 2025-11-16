@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculators | Heavy Metal Pollution Monitoring</title>
+    <link rel="stylesheet" href="../static/css/calculators.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M20 10L25 15H22V25H18V15H15L20 10Z" fill="white"/>
+                        <circle cx="20" cy="28" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#27AE60"/>
+                                <stop offset="100%" stop-color="#2D9CDB"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <a href="{{ url_for('home') }}" class="logo-text">HMP Monitor</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    <a href="{{ url_for('awareness') }}" class="nav-link">Awareness</a>
+                    <a href="{{ url_for('calculators') }}" class="nav-link active">Calculators</a>
+                    <a href="{{ url_for('reports') }}" class="nav-link">Reports</a>
+                    <a href="{{ url_for('profiles') }}" class="nav-link">Profiles</a>
+                    <a href="#" class="nav-link">Community</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" fill="currentColor"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16 14.5 12.5 17 8.5 17C4.5 17 1 13.5 1 9.5C1 5.5 3.5 2 7.5 1C6.5 2.5 6 4.5 6 6.5C6 11 9.5 14.5 14 14.5C15.5 14.5 17 14 18 13C17.5 11.5 17 11 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Intro -->
+    <section class="page-intro">
+        <div class="container">
+            <h1 class="page-title">Heavy Metal Exposure Calculators</h1>
+            <p class="page-subtitle">Estimate risk levels and compare metal concentrations using scientific models</p>
+        </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <section class="tab-navigation">
+        <div class="container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="hmpi">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-label">HMPI Calculator</span>
+                </button>
+                <button class="tab-button" data-tab="water">
+                    <span class="tab-icon">💧</span>
+                    <span class="tab-label">Water Safety</span>
+                </button>
+                <button class="tab-button" data-tab="health">
+                    <span class="tab-icon">❤️</span>
+                    <span class="tab-label">Health Risk</span>
+                </button>
+                <button class="tab-button" data-tab="industry">
+                    <span class="tab-icon">🏭</span>
+                    <span class="tab-label">Industry Compliance</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <section class="calculators-section">
+        <div class="container">
+            <div class="calculators-grid">
+                <!-- Main Calculator Area -->
+                <div class="calculator-main">
+
+                    <!-- HMPI Calculator -->
+                    <div class="calculator-panel active" id="hmpi">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Heavy Metal Pollution Index (HMPI) Calculator</h2>
+                            <p class="panel-desc">Calculate the overall pollution index based on multiple metal concentrations</p>
+                        </div>
+
+                        <!-- Flask Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category }}">
+                                        {{ message }}
+                                        <button class="alert-close" onclick="this.parentElement.remove()">&times;</button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <!-- River/Area Data Collection Form -->
+                        <div class="river-data-section">
+                            <h3 class="subsection-title">Submit River/Area Water Quality Data</h3>
+                            <p class="subsection-desc">Enter water quality data for your area to calculate and store HMPI results</p>
+                            
+                            <form method="POST" action="{{ url_for('calculators') }}" class="river-data-form">
+                                {{ form.hidden_tag() }}
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        {{ form.river_name.label(class="form-label") }}
+                                        {{ form.river_name(class="form-control") }}
+                                        {% if form.river_name.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.river_name.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.location.label(class="form-label") }}
+                                        {{ form.location(class="form-control") }}
+                                        {% if form.location.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.location.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="metals-grid">
+                                    <div class="form-group">
+                                        {{ form.lead.label(class="form-label") }}
+                                        {{ form.lead(class="form-control") }}
+                                        {% if form.lead.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.lead.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.cadmium.label(class="form-label") }}
+                                        {{ form.cadmium(class="form-control") }}
+                                        {% if form.cadmium.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.cadmium.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.mercury.label(class="form-label") }}
+                                        {{ form.mercury(class="form-control") }}
+                                        {% if form.mercury.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.mercury.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ form.arsenic.label(class="form-label") }}
+                                        {{ form.arsenic(class="form-control") }}
+                                        {% if form.arsenic.errors %}
+                                            <div class="form-error">
+                                                {% for error in form.arsenic.errors %}
+                                                    <span>{{ error }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                {{ form.submit(class="calc-button") }}
+                            </form>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Original HMPI Calculator (Client-side) -->
+                        <h3 class="subsection-title">Quick HMPI Calculator (Client-side)</h3>
+                        <p class="subsection-desc">Calculate HMPI instantly without saving to database</p>
+                        
+                        <form class="calculator-form" id="hmpiForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>pH Level</label>
+                                    <input type="number" step="0.1" min="0" max="14" value="7.0" id="hmpiPh" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>TDS (mg/L)</label>
+                                    <input type="number" step="1" min="0" value="500" id="hmpiTds" required>
+                                </div>
+                            </div>
+                            
+                            <div class="metals-grid">
+                                <div class="form-group">
+                                    <label>Lead (Pb) mg/L</label>
+                                    <input type="number" step="0.001" min="0" value="0.015" id="hmpiLead" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Cadmium (Cd) mg/L</label>
+                                    <input type="number" step="0.001" min="0" value="0.005" id="hmpiCadmium" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Mercury (Hg) mg/L</label>
+                                    <input type="number" step="0.0001" min="0" value="0.002" id="hmpiMercury" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Arsenic (As) mg/L</label>
+                                    <input type="number" step="0.001" min="0" value="0.012" id="hmpiArsenic" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="calc-button">Calculate HMPI</button>
+                        </form>
+                        
+                        <div class="result-panel" id="hmpiResult">
+                            <h3 class="result-title">HMPI Score</h3>
+                            <div class="gauge-container">
+                                <svg viewBox="0 0 200 120" class="gauge-svg">
+                                    <path d="M20 100 A80 80 0 0 1 180 100" stroke="#E0E0E0" stroke-width="20" fill="none" stroke-linecap="round"/>
+                                    <path id="hmpiGaugeFill" d="M20 100 A80 80 0 0 1 180 100" stroke="url(#hmpiGaugeGradient)" stroke-width="20" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                                    <text x="100" y="85" text-anchor="middle" font-size="40" font-weight="bold" fill="var(--text-primary)" id="hmpiScoreText">0</text>
+                                    <text x="100" y="105" text-anchor="middle" font-size="14" fill="var(--text-secondary)" id="hmpiStatusText">Calculating...</text>
+                                    <defs>
+                                        <linearGradient id="hmpiGaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#27AE60"/>
+                                            <stop offset="50%" stop-color="#F2C94C"/>
+                                            <stop offset="100%" stop-color="#EB5757"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <div class="result-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value" id="hmpiStatusDetail">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Risk Level:</span>
+                                    <span class="detail-value" id="hmpiRiskLevel">-</span>
+                                </div>
+                            </div>
+                            <canvas id="hmpiTrendChart" width="400" height="150"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Water Safety Calculator -->
+                    <div class="calculator-panel" id="water">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Water Safety Calculator</h2>
+                            <p class="panel-desc">Compare metal concentrations against WHO and CPCB safety limits</p>
+                        </div>
+                        
+                        <form class="calculator-form" id="waterForm">
+                            <div class="form-group">
+                                <label>Water Source Type</label>
+                                <select id="waterSource" required>
+                                    <option value="drinking">Drinking Water</option>
+                                    <option value="groundwater">Groundwater</option>
+                                    <option value="surface">Surface Water</option>
+                                    <option value="industrial">Industrial Effluent</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Select Metal</label>
+                                <select id="waterMetal" required>
+                                    <option value="lead">Lead (Pb)</option>
+                                    <option value="mercury">Mercury (Hg)</option>
+                                    <option value="cadmium">Cadmium (Cd)</option>
+                                    <option value="arsenic">Arsenic (As)</option>
+                                    <option value="chromium">Chromium (Cr)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Measured Concentration (mg/L)</label>
+                                <input type="number" step="0.001" min="0" value="0.015" id="waterConcentration" required>
+                            </div>
+                            
+                            <button type="submit" class="calc-button">Check Safety</button>
+                        </form>
+                        
+                        <div class="result-panel" id="waterResult">
+                            <div class="safety-indicator" id="waterSafetyIndicator">
+                                <div class="indicator-icon" id="waterIndicatorIcon">✓</div>
+                                <div class="indicator-text" id="waterIndicatorText">SAFE</div>
+                            </div>
+                            
+                            <div class="limits-table">
+                                <h4>Reference Limits</h4>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Standard</th>
+                                            <th>Limit (mg/L)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="waterLimitsBody">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="recommendations" id="waterRecommendations">
+                                <h4>Recommended Actions</h4>
+                                <ul id="waterActionsList">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Risk Calculator -->
+                    <div class="calculator-panel" id="health">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Personal Health Risk Calculator</h2>
+                            <p class="panel-desc">Estimate your weekly exposure and health risk based on consumption patterns</p>
+                        </div>
+                        
+                        <form class="calculator-form" id="healthForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Age (years)</label>
+                                    <input type="number" min="1" max="120" value="30" id="healthAge" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Weight (kg)</label>
+                                    <input type="number" min="1" max="300" value="70" id="healthWeight" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Daily Water Intake (liters)</label>
+                                <input type="range" min="0.5" max="5" step="0.1" value="2" id="healthWaterIntake" class="range-slider">
+                                <span class="range-value" id="healthWaterValue">2.0 L</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Select Metal</label>
+                                <select id="healthMetal" required>
+                                    <option value="lead">Lead (Pb)</option>
+                                    <option value="mercury">Mercury (Hg)</option>
+                                    <option value="cadmium">Cadmium (Cd)</option>
+                                    <option value="arsenic">Arsenic (As)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Metal Concentration in Water (mg/L)</label>
+                                <input type="number" step="0.001" min="0" value="0.015" id="healthConcentration" required>
+                            </div>
+                            
+                            <button type="submit" class="calc-button">Calculate Risk</button>
+                        </form>
+                        
+                        <div class="result-panel" id="healthResult">
+                            <div class="exposure-card">
+                                <h4>Weekly Exposure</h4>
+                                <div class="exposure-value" id="healthExposureValue">0 mg</div>
+                                <div class="exposure-per-kg" id="healthExposurePerKg">0 mg/kg body weight</div>
+                            </div>
+                            
+                            <div class="risk-meter">
+                                <h4>Risk Category</h4>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" id="healthMeterFill"></div>
+                                </div>
+                                <div class="meter-labels">
+                                    <span>Low</span>
+                                    <span>Moderate</span>
+                                    <span>High</span>
+                                </div>
+                                <div class="risk-category" id="healthRiskCategory">Low Risk</div>
+                            </div>
+                            
+                            <div class="health-advice" id="healthAdvice">
+                                <h4>Health Advice</h4>
+                                <p id="healthAdviceText">Your exposure levels are within safe limits.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Industry Compliance Calculator -->
+                    <div class="calculator-panel" id="industry">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Industry Compliance Calculator</h2>
+                            <p class="panel-desc">Check if industrial effluent meets regulatory discharge standards</p>
+                        </div>
+                        
+                        <form class="calculator-form" id="industryForm">
+                            <div class="form-group">
+                                <label>Industry Category</label>
+                                <select id="industryCategory" required>
+                                    <option value="textile">Textile</option>
+                                    <option value="chemical">Chemical</option>
+                                    <option value="pharmaceutical">Pharmaceutical</option>
+                                    <option value="mining">Mining</option>
+                                    <option value="electroplating">Electroplating</option>
+                                    <option value="tannery">Tannery</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Select Metal</label>
+                                <select id="industryMetal" required>
+                                    <option value="lead">Lead (Pb)</option>
+                                    <option value="mercury">Mercury (Hg)</option>
+                                    <option value="cadmium">Cadmium (Cd)</option>
+                                    <option value="chromium">Chromium (Cr)</option>
+                                    <option value="nickel">Nickel (Ni)</option>
+                                    <option value="zinc">Zinc (Zn)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Effluent Metal Concentration (mg/L)</label>
+                                <input type="number" step="0.01" min="0" value="0.5" id="industryConcentration" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Discharge Volume (m³/day)</label>
+                                <input type="number" step="1" min="0" value="100" id="industryVolume" required>
+                            </div>
+                            
+                            <button type="submit" class="calc-button">Check Compliance</button>
+                        </form>
+                        
+                        <div class="result-panel" id="industryResult">
+                            <div class="compliance-status" id="industryComplianceStatus">
+                                <div class="status-badge" id="industryStatusBadge">COMPLIANT</div>
+                                <div class="status-details">
+                                    <div class="status-item">
+                                        <span>Measured:</span>
+                                        <span id="industryMeasured">-</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Limit:</span>
+                                        <span id="industryLimit">-</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Difference:</span>
+                                        <span id="industryDifference">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="compliance-chart">
+                                <canvas id="industryComplianceChart" width="400" height="200"></canvas>
+                            </div>
+                            
+                            <button class="download-button" id="industryDownloadReport">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 2V12M10 12L6 8M10 12L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 14V16C2 17.1046 2.89543 18 4 18H16C17.1046 18 18 17.1046 18 16V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                Download Compliance Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="calculator-sidebar">
+                    <div class="sidebar-card tips-card">
+                        <h3 class="sidebar-title">Quick Tips</h3>
+                        <ul class="tips-list">
+                            <li>
+                                <span class="tip-icon">💡</span>
+                                <span>Always test water from multiple sources</span>
+                            </li>
+                            <li>
+                                <span class="tip-icon">🔬</span>
+                                <span>Use certified laboratories for accurate results</span>
+                            </li>
+                            <li>
+                                <span class="tip-icon">📊</span>
+                                <span>Monitor trends over time, not just single readings</span>
+                            </li>
+                            <li>
+                                <span class="tip-icon">⚠️</span>
+                                <span>Report any readings above safe limits immediately</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-card detox-card">
+                        <h3 class="sidebar-title">Detox Foods</h3>
+                        <div class="detox-grid">
+                            <div class="detox-item">
+                                <span class="detox-emoji">🥬</span>
+                                <span class="detox-name">Leafy Greens</span>
+                            </div>
+                            <div class="detox-item">
+                                <span class="detox-emoji">🧄</span>
+                                <span class="detox-name">Garlic</span>
+                            </div>
+                            <div class="detox-item">
+                                <span class="detox-emoji">🫐</span>
+                                <span class="detox-name">Berries</span>
+                            </div>
+                            <div class="detox-item">
+                                <span class="detox-emoji">🌿</span>
+                                <span class="detox-name">Cilantro</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card lab-card">
+                        <h3 class="sidebar-title">Lab Testing</h3>
+                        <p class="lab-desc">Get your water tested by certified laboratories</p>
+                        <button class="sidebar-button">Find Labs Near You</button>
+                    </div>
+                    
+                    <div class="sidebar-card hotline-card">
+                        <h3 class="sidebar-title">Emergency Hotline</h3>
+                        <div class="hotline-number">1800-XXX-XXXX</div>
+                        <p class="hotline-desc">24/7 Support for pollution emergencies</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Need More Help?</h2>
+            <div class="cta-buttons">
+                <a href="{{ url_for('view_results') }}" class="cta-btn primary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 7V17C3 18.1046 3.89543 19 5 19H15C16.1046 19 17 18.1046 17 17V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 11V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 7V5C6 3.89543 6.89543 3 8 3H12C13.1046 3 14 3.89543 14 5V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    View Submitted Results
+                </a>
+                <button class="cta-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M2 4H18V14H4L2 16V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    View Detailed Reports
+                </button>
+                <button class="cta-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2V10M10 10L6 6M10 10L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12V16C2 17.1046 2.89543 18 4 18H16C17.1046 18 18 17.1046 18 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Submit Lab Report
+                </button>
+                <button class="cta-btn secondary">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2L2 6L10 10L18 6L10 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 14L10 18L18 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 10L10 14L18 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    File Industry Complaint
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="../static/js/calculators.js"></script>
+</body>
+</html>

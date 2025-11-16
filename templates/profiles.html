@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profiles & Dashboards | Heavy Metal Pollution Monitoring</title>
+    <link rel="stylesheet" href="../static/css/profiles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M20 10L25 15H22V25H18V15H15L20 10Z" fill="white"/>
+                        <circle cx="20" cy="28" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#27AE60"/>
+                                <stop offset="100%" stop-color="#2D9CDB"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <a href="{{ url_for('home') }}" class="logo-text">HMP Monitor</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    <a href="{{ url_for('awareness') }}" class="nav-link">Awareness</a>
+                    <a href="{{ url_for('calculators') }}" class="nav-link">Calculators</a>
+                    <a href="{{ url_for('reports') }}" class="nav-link">Reports</a>
+                    <a href="{{ url_for('profiles') }}" class="nav-link active">Profiles</a>
+                    <a href="#" class="nav-link">Community</a>
+                    <a href="{{ url_for('about') }}" class="nav-link">About</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" fill="currentColor"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16 14.5 12.5 17 8.5 17C4.5 17 1 13.5 1 9.5C1 5.5 3.5 2 7.5 1C6.5 2.5 6 4.5 6 6.5C6 11 9.5 14.5 14 14.5C15.5 14.5 17 14 18 13C17.5 11.5 17 11 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Intro -->
+    <section class="page-intro">
+        <div class="container">
+            <h1 class="page-title">User Profiles & Dashboards</h1>
+            <p class="page-subtitle">Choose a role to access personalized tools, dashboards and reporting features</p>
+        </div>
+    </section>
+
+    <!-- Role Selector Grid -->
+    <section class="roles-section">
+        <div class="container">
+            <div class="roles-grid">
+                <!-- Government Authority -->
+                <div class="role-card" data-role="government">
+                    <div class="role-icon">🏛️</div>
+                    <h3 class="role-title">Government Authority</h3>
+                    <p class="role-description">Verify reports, approve uploads, and access national analytics for policy decisions</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">1,247</span>
+                            <span class="stat-label">Reports</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">89</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('government')">Open Dashboard</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('government')">Review Reports</button>
+                    </div>
+                </div>
+
+                <!-- Researcher -->
+                <div class="role-card" data-role="researcher">
+                    <div class="role-icon">🔬</div>
+                    <h3 class="role-title">Researcher</h3>
+                    <p class="role-description">Upload data, access research statistics, and download datasets for analysis</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">342</span>
+                            <span class="stat-label">Datasets</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">28</span>
+                            <span class="stat-label">Studies</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('researcher')">Research Workspace</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('researcher')">Upload Dataset</button>
+                    </div>
+                </div>
+
+                <!-- NGO / Activist -->
+                <div class="role-card" data-role="ngo">
+                    <div class="role-icon">🤝</div>
+                    <h3 class="role-title">NGO / Activist</h3>
+                    <p class="role-description">Organize events, manage volunteers, track donations, and engage communities</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">156</span>
+                            <span class="stat-label">Volunteers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">Events</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('ngo')">NGO Dashboard</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('ngo')">Start Campaign</button>
+                    </div>
+                </div>
+
+                <!-- Industry -->
+                <div class="role-card" data-role="industry">
+                    <div class="role-icon">🏭</div>
+                    <h3 class="role-title">Industry</h3>
+                    <p class="role-description">Submit compliance reports, track CSR initiatives, and manage audit status</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">45</span>
+                            <span class="stat-label">Reports</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">98%</span>
+                            <span class="stat-label">Compliant</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('industry')">Compliance Panel</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('industry')">Submit Report</button>
+                    </div>
+                </div>
+
+                <!-- Student -->
+                <div class="role-card" data-role="student">
+                    <div class="role-icon">🎓</div>
+                    <h3 class="role-title">Student</h3>
+                    <p class="role-description">Take quizzes, access learning modules, and upload educational projects</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Modules</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">85%</span>
+                            <span class="stat-label">Progress</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('student')">Student Portal</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('student')">Learning Hub</button>
+                    </div>
+                </div>
+
+                <!-- Citizen -->
+                <div class="role-card" data-role="citizen">
+                    <div class="role-icon">👤</div>
+                    <h3 class="role-title">Citizen</h3>
+                    <p class="role-description">Report pollution issues, receive alerts, and view hotspot maps in your area</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Reports</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3</span>
+                            <span class="stat-label">Alerts</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('citizen')">Citizen Dashboard</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('citizen')">Report Issue</button>
+                    </div>
+                </div>
+
+                <!-- Evaluator / Auditor -->
+                <div class="role-card" data-role="evaluator">
+                    <div class="role-icon">📋</div>
+                    <h3 class="role-title">Evaluator / Auditor</h3>
+                    <p class="role-description">Evaluate system features, download demo reports, and provide feedback</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">15</span>
+                            <span class="stat-label">Audits</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">92%</span>
+                            <span class="stat-label">Score</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('evaluator')">Evaluator Login</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('evaluator')">Evaluation Tools</button>
+                    </div>
+                </div>
+
+                <!-- Guest / Public User -->
+                <div class="role-card" data-role="guest">
+                    <div class="role-icon">🌐</div>
+                    <h3 class="role-title">Guest / Public User</h3>
+                    <p class="role-description">Browse awareness modules, safety guides, and public data snapshots</p>
+                    <div class="role-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">50+</span>
+                            <span class="stat-label">Resources</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">Free</span>
+                            <span class="stat-label">Access</span>
+                        </div>
+                    </div>
+                    <div class="role-actions">
+                        <button class="role-btn primary" onclick="openRoleModal('guest')">Start Learning</button>
+                        <button class="role-btn secondary" onclick="openRoleModal('guest')">Browse Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">Role Comparison</h2>
+            <div class="comparison-table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Permissions</th>
+                            <th>Tools</th>
+                            <th>Access Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🏛️</span>
+                                    <span>Government Authority</span>
+                                </div>
+                            </td>
+                            <td>Verify, Approve, Delete, Export All</td>
+                            <td>Analytics, Moderation, Policy Tools</td>
+                            <td><span class="access-badge admin">Admin</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🔬</span>
+                                    <span>Researcher</span>
+                                </div>
+                            </td>
+                            <td>Upload Data, Download Datasets, Analyze</td>
+                            <td>Research Workspace, Data Export, Statistics</td>
+                            <td><span class="access-badge verified">Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🤝</span>
+                                    <span>NGO / Activist</span>
+                                </div>
+                            </td>
+                            <td>Create Events, Manage Volunteers, Campaigns</td>
+                            <td>Event Manager, Donation Tracker, Community Feed</td>
+                            <td><span class="access-badge verified">Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🏭</span>
+                                    <span>Industry</span>
+                                </div>
+                            </td>
+                            <td>Submit Compliance, Upload Reports, Track CSR</td>
+                            <td>Compliance Panel, Audit Dashboard, CSR Tracker</td>
+                            <td><span class="access-badge verified">Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🎓</span>
+                                    <span>Student</span>
+                                </div>
+                            </td>
+                            <td>Take Quizzes, Upload Projects, Learn</td>
+                            <td>Learning Modules, Quiz System, Project Upload</td>
+                            <td><span class="access-badge registered">Registered</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">👤</span>
+                                    <span>Citizen</span>
+                                </div>
+                            </td>
+                            <td>Report Issues, View Alerts, Track Reports</td>
+                            <td>Report Form, Alert System, Hotspot Map</td>
+                            <td><span class="access-badge registered">Registered</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">📋</span>
+                                    <span>Evaluator / Auditor</span>
+                                </div>
+                            </td>
+                            <td>Evaluate Features, Download Reports, Feedback</td>
+                            <td>Evaluation Tools, Demo Reports, Feedback Form</td>
+                            <td><span class="access-badge verified">Verified</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="table-role">
+                                    <span class="table-icon">🌐</span>
+                                    <span>Guest / Public</span>
+                                </div>
+                            </td>
+                            <td>Browse Public Data, Read Guides, View Stats</td>
+                            <td>Awareness Modules, Safety Guides, Public Data</td>
+                            <td><span class="access-badge public">Public</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Which role should I choose?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Choose the role that best matches your purpose:</p>
+                        <ul>
+                            <li><strong>Citizen:</strong> If you want to report pollution issues in your area</li>
+                            <li><strong>Researcher:</strong> If you're conducting academic or scientific research</li>
+                            <li><strong>NGO/Activist:</strong> If you're organizing community initiatives</li>
+                            <li><strong>Industry:</strong> If you need to submit compliance reports</li>
+                            <li><strong>Student:</strong> If you're learning about environmental issues</li>
+                            <li><strong>Guest:</strong> If you just want to browse public information</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does verification work?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Verification ensures data integrity and user authenticity:</p>
+                        <ul>
+                            <li>Submit required documents (ID, credentials, organization proof)</li>
+                            <li>Government authorities review your application</li>
+                            <li>Verification typically takes 2-5 business days</li>
+                            <li>Verified users get access to advanced features and tools</li>
+                            <li>Your reports carry more weight in the system</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I change roles later?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, you can switch roles or have multiple roles:</p>
+                        <ul>
+                            <li>Go to your profile settings and request a role change</li>
+                            <li>Some users may qualify for multiple roles (e.g., Student + Citizen)</li>
+                            <li>Role changes require re-verification for certain profiles</li>
+                            <li>Your previous data and reports remain accessible</li>
+                            <li>Contact support if you need assistance with role changes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is my data secure?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We take data security seriously:</p>
+                        <ul>
+                            <li>All data is encrypted in transit and at rest</li>
+                            <li>We comply with government data protection regulations</li>
+                            <li>Personal information is never shared without consent</li>
+                            <li>Regular security audits and penetration testing</li>
+                            <li>You can request data deletion at any time</li>
+                            <li>Two-factor authentication available for all accounts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What are the benefits of registration?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Registered users get access to:</p>
+                        <ul>
+                            <li>Personalized dashboard with your reports and alerts</li>
+                            <li>Ability to submit and track pollution reports</li>
+                            <li>Email notifications for nearby pollution incidents</li>
+                            <li>Access to advanced calculators and tools</li>
+                            <li>Participation in community forums and events</li>
+                            <li>Download historical data and reports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I get started?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Getting started is easy:</p>
+                        <ul>
+                            <li>Click on your desired role card above</li>
+                            <li>Click "Open Dashboard" or "Register"</li>
+                            <li>Fill out the registration form with your details</li>
+                            <li>Verify your email address</li>
+                            <li>Complete your profile and start using the tools</li>
+                            <li>Check out our tutorial videos for guidance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Heavy Metal Pollution Monitoring System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Contact</a>
+                    <a href="#">Help</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Data Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Role Detail Modal -->
+    <div class="modal" id="roleModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Role Details</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/profiles.js"></script>
+</body>
+</html>

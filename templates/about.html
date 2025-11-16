@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Heavy Metal Pollution Monitoring</title>
+    <link rel="stylesheet" href="../static/css/about.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="10" fill="url(#logoGradient)"/>
+                        <path d="M20 10L25 15H22V25H18V15H15L20 10Z" fill="white"/>
+                        <circle cx="20" cy="28" r="2" fill="white"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#27AE60"/>
+                                <stop offset="100%" stop-color="#2D9CDB"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <a href="{{ url_for('home') }}" class="logo-text">HMP Monitor</a>
+                </div>
+                <nav class="nav-links">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                    <a href="{{ url_for('awareness') }}" class="nav-link">Awareness</a>
+                    <a href="{{ url_for('calculators') }}" class="nav-link">Calculators</a>
+                    <a href="{{ url_for('reports') }}" class="nav-link">Reports</a>
+                    <a href="{{ url_for('profiles') }}" class="nav-link">Profiles</a>
+                    <a href="#" class="nav-link">Community</a>
+                    <a href="{{ url_for('about') }}" class="nav-link active">About</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" fill="currentColor"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.66 4.34L14.24 5.76M5.76 14.24L4.34 15.66M15.66 15.66L14.24 14.24M5.76 5.76L4.34 4.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16 14.5 12.5 17 8.5 17C4.5 17 1 13.5 1 9.5C1 5.5 3.5 2 7.5 1C6.5 2.5 6 4.5 6 6.5C6 11 9.5 14.5 14 14.5C15.5 14.5 17 14 18 13C17.5 11.5 17 11 17 10.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">About This Platform</h1>
+                <p class="hero-subtitle">A Government initiative to monitor, prevent, and reduce heavy metal pollution across India</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">1,247</span>
+                        <span class="stat-label">Reports Processed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">50+</span>
+                        <span class="stat-label">Cities Covered</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card mission-card">
+                    <div class="mv-icon">🎯</div>
+                    <h2 class="mv-title">Our Mission</h2>
+                    <p class="mv-text">To establish a comprehensive, real-time monitoring system for heavy metal pollution across India, empowering citizens, researchers, and policymakers with accurate data to protect public health and the environment. We strive to create a transparent, accessible platform that enables early detection, rapid response, and evidence-based decision-making in environmental protection.</p>
+                </div>
+                <div class="mv-card vision-card">
+                    <div class="mv-icon">🌟</div>
+                    <h2 class="mv-title">Our Vision</h2>
+                    <p class="mv-text">A pollution-free India where every citizen has access to clean water, air, and soil. We envision a future where advanced technology, community participation, and government action converge to eliminate heavy metal contamination, ensuring the health and well-being of current and future generations while preserving our natural ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📡</div>
+                    <h3 class="feature-title">Real-Time Monitoring</h3>
+                    <p class="feature-desc">Continuous tracking of heavy metal levels across water, soil, and air using advanced sensor networks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Advanced Analytics</h3>
+                    <p class="feature-desc">Comprehensive dashboards with trend analysis, predictive modeling, and actionable insights</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-title">Awareness & Education</h3>
+                    <p class="feature-desc">Public awareness campaigns, educational resources, and safety guidelines for communities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Public Reporting</h3>
+                    <p class="feature-desc">Easy-to-use system for citizens to report pollution incidents and track their status</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h3 class="feature-title">Lab Data Integration</h3>
+                    <p class="feature-desc">Seamless integration with certified laboratories for accurate testing and verification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">Government Verification</h3>
+                    <p class="feature-desc">Multi-level verification workflow ensuring data accuracy and regulatory compliance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Architecture -->
+    <section class="architecture-section">
+        <div class="container">
+            <h2 class="section-title">Platform Architecture</h2>
+            <div class="architecture-diagram">
+                <svg viewBox="0 0 1000 400" class="diagram-svg">
+                    <!-- Citizen Flow -->
+                    <g class="flow-group">
+                        <rect x="50" y="50" width="120" height="80" rx="12" fill="var(--primary-aqua)" opacity="0.2" stroke="var(--primary-aqua)" stroke-width="2"/>
+                        <text x="110" y="95" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Citizen</text>
+                        <text x="110" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Reports</text>
+                        
+                        <path d="M170 90 L230 90" stroke="var(--primary-aqua)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="230" y="50" width="120" height="80" rx="12" fill="var(--primary-green)" opacity="0.2" stroke="var(--primary-green)" stroke-width="2"/>
+                        <text x="290" y="95" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Verification</text>
+                        <text x="290" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Review</text>
+                        
+                        <path d="M350 90 L410 90" stroke="var(--primary-green)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="410" y="50" width="120" height="80" rx="12" fill="var(--primary-yellow)" opacity="0.2" stroke="var(--primary-yellow)" stroke-width="2"/>
+                        <text x="470" y="95" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Dashboard</text>
+                        <text x="470" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Analytics</text>
+                        
+                        <path d="M530 90 L590 90" stroke="var(--primary-yellow)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="590" y="50" width="120" height="80" rx="12" fill="var(--primary-coral)" opacity="0.2" stroke="var(--primary-coral)" stroke-width="2"/>
+                        <text x="650" y="95" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Action</text>
+                        <text x="650" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Response</text>
+                    </g>
+                    
+                    <!-- Sensor Flow -->
+                    <g class="flow-group">
+                        <rect x="50" y="200" width="120" height="80" rx="12" fill="var(--primary-aqua)" opacity="0.2" stroke="var(--primary-aqua)" stroke-width="2"/>
+                        <text x="110" y="245" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Sensors</text>
+                        <text x="110" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="12">IoT Devices</text>
+                        
+                        <path d="M170 240 L230 240" stroke="var(--primary-aqua)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="230" y="200" width="120" height="80" rx="12" fill="var(--primary-green)" opacity="0.2" stroke="var(--primary-green)" stroke-width="2"/>
+                        <text x="290" y="245" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Data</text>
+                        <text x="290" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Collection</text>
+                        
+                        <path d="M350 240 L410 240" stroke="var(--primary-green)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="410" y="200" width="120" height="80" rx="12" fill="var(--primary-yellow)" opacity="0.2" stroke="var(--primary-yellow)" stroke-width="2"/>
+                        <text x="470" y="245" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Analytics</text>
+                        <text x="470" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Processing</text>
+                        
+                        <path d="M530 240 L590 240" stroke="var(--primary-yellow)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        
+                        <rect x="590" y="200" width="120" height="80" rx="12" fill="var(--primary-coral)" opacity="0.2" stroke="var(--primary-coral)" stroke-width="2"/>
+                        <text x="650" y="245" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="600">Alerts</text>
+                        <text x="650" y="265" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Notifications</text>
+                    </g>
+                    
+                    <!-- Arrow marker definition -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="currentColor"/>
+                        </marker>
+                    </defs>
+                </svg>
+                
+                <div class="diagram-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--primary-aqua);"></span>
+                        <span>Data Input</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--primary-green);"></span>
+                        <span>Processing</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--primary-yellow);"></span>
+                        <span>Analysis</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--primary-coral);"></span>
+                        <span>Output</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team / Departments -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Our Departments</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-icon">🌍</div>
+                    <h3 class="team-title">Environmental Monitoring Division</h3>
+                    <p class="team-desc">Oversees nationwide sensor networks and real-time data collection from air, water, and soil monitoring stations</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">🏥</div>
+                    <h3 class="team-title">Public Health Analysis Team</h3>
+                    <p class="team-desc">Assesses health impacts of heavy metal exposure and develops safety guidelines for affected communities</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">💧</div>
+                    <h3 class="team-title">Water Labs Unit</h3>
+                    <p class="team-desc">Conducts comprehensive water quality testing and validates citizen-reported contamination incidents</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">🌱</div>
+                    <h3 class="team-title">Soil Research Unit</h3>
+                    <p class="team-desc">Monitors agricultural land contamination and provides remediation recommendations for affected areas</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">👥</div>
+                    <h3 class="team-title">Citizen Services Wing</h3>
+                    <p class="team-desc">Manages public reporting system, responds to queries, and coordinates community awareness programs</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">📈</div>
+                    <h3 class="team-title">Data & Analytics Cell</h3>
+                    <p class="team-desc">Develops predictive models, generates insights, and maintains the platform's analytical infrastructure</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">⚖️</div>
+                    <h3 class="team-title">Compliance & Enforcement</h3>
+                    <p class="team-desc">Ensures regulatory compliance, coordinates with industries, and enforces environmental protection laws</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-icon">🔒</div>
+                    <h3 class="team-title">Data Security & Privacy</h3>
+                    <p class="team-desc">Protects sensitive information, maintains system security, and ensures data privacy compliance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners & Collaborations -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">Partners & Collaborations</h2>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad1)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="bold">NRL</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">National Research Labs</h4>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad2)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="20" font-weight="bold">CPCB</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">Pollution Control Boards</h4>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad3)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="bold">NGO</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">Environmental NGOs</h4>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad4)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="bold">UNI</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">Universities</h4>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad5)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="bold">INN</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">Innovation Programs</h4>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <svg width="80" height="80" viewBox="0 0 80 80">
+                            <rect width="80" height="80" rx="12" fill="url(#grad6)"/>
+                            <text x="40" y="50" text-anchor="middle" fill="white" font-size="24" font-weight="bold">WHO</text>
+                        </svg>
+                    </div>
+                    <h4 class="partner-name">WHO Collaborations</h4>
+                </div>
+            </div>
+            
+            <!-- SVG Gradients -->
+            <svg width="0" height="0">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#27AE60"/>
+                        <stop offset="100%" stop-color="#2D9CDB"/>
+                    </linearGradient>
+                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2D9CDB"/>
+                        <stop offset="100%" stop-color="#9B51E0"/>
+                    </linearGradient>
+                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F2C94C"/>
+                        <stop offset="100%" stop-color="#F2994A"/>
+                    </linearGradient>
+                    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#EB5757"/>
+                        <stop offset="100%" stop-color="#F2C94C"/>
+                    </linearGradient>
+                    <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9B51E0"/>
+                        <stop offset="100%" stop-color="#27AE60"/>
+                    </linearGradient>
+                    <linearGradient id="grad6" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2D9CDB"/>
+                        <stop offset="100%" stop-color="#27AE60"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Transparency & Trust -->
+    <section class="trust-section">
+        <div class="container">
+            <h2 class="section-title">Transparency & Trust</h2>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Data Sources</h3>
+                    <p class="trust-desc">Our data comes from certified laboratories, government-approved sensors, verified citizen reports, and official environmental records</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Verification Workflow</h3>
+                    <p class="trust-desc">Multi-level verification process involving automated checks, expert review, and cross-validation with multiple data sources</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Privacy & Security</h3>
+                    <p class="trust-desc">End-to-end encryption, secure data storage, strict access controls, and compliance with data protection regulations</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Legal Compliance</h3>
+                    <p class="trust-desc">Full adherence to Environmental Protection Act, Water Act, Air Act, and all relevant environmental laws and standards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Why monitor heavy metals?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Heavy metals like lead, mercury, cadmium, and arsenic pose serious health risks even at low concentrations. They can cause neurological damage, organ failure, developmental issues in children, and various cancers. Continuous monitoring helps detect contamination early, protect public health, and enable timely intervention before widespread exposure occurs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How accurate is the data?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our data undergoes rigorous quality control. Sensor readings are calibrated regularly against laboratory standards. All citizen reports are verified by certified laboratories. We use ISO-certified testing methods and cross-validate data from multiple sources. Our accuracy rate exceeds 95% for all measurements, meeting international standards set by WHO and EPA.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Who verifies the reports?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Reports are verified through a multi-tier system: First, automated algorithms check for data consistency. Then, environmental scientists review the findings. Finally, government authorities from the Pollution Control Board conduct field verification for critical cases. This ensures every report is thoroughly validated before being published.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can citizens participate?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! Citizens are crucial to our monitoring network. You can report pollution incidents, upload photos and lab reports, track contamination in your area, and participate in community cleanup drives. We also offer training programs for citizen scientists who want to conduct their own water and soil testing using approved kits.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does privacy work?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We take privacy seriously. Personal information is encrypted and stored securely. Location data is anonymized for public display. You control what information is shared. We never sell data to third parties. All data handling complies with the Information Technology Act and data protection regulations. You can request data deletion at any time.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What happens after a report is filed?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Once filed, your report enters our verification queue. You'll receive updates via email and SMS. If contamination is confirmed, local authorities are notified immediately. For critical cases, emergency response teams are deployed within 24 hours. You can track your report's status in real-time through your dashboard and receive notifications at each stage.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is this service free?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, this is a free government service funded by environmental protection budgets. Citizens can file unlimited reports, access all data, and use our calculators and tools at no cost. Laboratory testing services are subsidized for economically disadvantaged communities. Our mission is to make environmental monitoring accessible to everyone.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I contribute to this initiative?</span>
+                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>There are many ways to contribute: Report pollution in your area, volunteer for cleanup drives, spread awareness in your community, participate in our citizen science programs, donate to environmental causes, or join as a researcher if you have relevant expertise. Every contribution helps protect our environment and public health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-card">
+                <h2 class="contact-title">Get in Touch</h2>
+                <p class="contact-subtitle">Have questions or need assistance? We're here to help</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">skbeast@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Hotline</span>
+                            <span class="contact-value">8237931977</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🏛️</div>
+                        <div class="contact-details">
+                            <span class="contact-label">Public Grievance</span>
+                            <span class="contact-value">Pune.hmp.gov.in</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="contact-btn">Contact Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 Heavy Metal Pollution Monitoring System. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../static/js/about.js"></script>
+</body>
+</html>
